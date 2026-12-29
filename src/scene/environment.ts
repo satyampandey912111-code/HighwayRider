@@ -321,13 +321,14 @@ export class HighwayEnvironment {
       return tex;
     };
 
-    const diff = loader.load('./assets/textures/asphalt_diff.jpg', () => {
+    const texBase = `${import.meta.env.BASE_URL}assets/textures/`;
+    const diff = loader.load(`${texBase}asphalt_diff.jpg`, () => {
       this.roadMat.needsUpdate = true;
     });
-    const nor = loader.load('./assets/textures/asphalt_nor.jpg', () => {
+    const nor = loader.load(`${texBase}asphalt_nor.jpg`, () => {
       this.roadMat.needsUpdate = true;
     });
-    const rough = loader.load('./assets/textures/asphalt_rough.jpg', () => {
+    const rough = loader.load(`${texBase}asphalt_rough.jpg`, () => {
       this.roadMat.needsUpdate = true;
     });
     this.roadDiffMap = prepTex(diff, true);

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/Highway-rider-3d/',
+  base: '/HighwayRider/',
   server: {
     port: 5173,
     host: true
