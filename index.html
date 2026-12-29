@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1321" />
+    <title>Highway Rider 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Highway Rider 3D game canvas"></canvas>
+      <canvas id="speed-fx" aria-hidden="true"></canvas>
+
+      <!-- Top HUD -->
+      <header id="hud-top" class="hud-layer">
+        <div class="hud-group">
+          <div class="hud-pill hud-pill-coin" title="Coins earned this ride">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="hud-coins" class="value">0</span>
+          </div>
+          <div class="hud-pill" title="Score">
+            <span class="label">SCORE</span>
+            <span id="hud-score" class="value">0</span>
+          </div>
+          <div class="hud-pill hud-pill-dist" title="Distance ridden">
+            <span class="label">DIST</span>
+            <span id="hud-dist" class="value">0.00<small>km</small></span>
+          </div>
+          <div class="hud-pill hud-pill-compact" title="Frame rate">
+            <span class="label">FPS</span>
+            <span id="hud-fps" class="value">--</span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <button id="btn-cam" class="hud-btn" type="button" title="Switch camera (C)" aria-label="Switch camera view">
+            <span class="icon">CAM</span>
+            <span id="hud-cam-name" class="sub">Chase</span>
+          </button>
+          <button id="btn-fullscreen" class="hud-btn fullscreen-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+          </button>
+          <button id="btn-settings-hud" class="hud-btn" type="button" title="Settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+          <button id="btn-pause" class="hud-btn" type="button" title="Pause (P / Esc)" aria-label="Pause race">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Speedometer cluster -->
+      <section id="cluster" class="hud-layer" aria-live="off">
+        <div class="cluster-top">
+          <div id="hud-gear" class="gear-badge">1</div>
+          <div class="speed-readout">
+            <span id="hud-speed">0</span>
+            <small>KM/H</small>
+          </div>
+        </div>
+        <div class="meter-row" title="Engine RPM">
+          <span class="meter-tag">RPM</span>
+          <div class="meter-track"><div id="bar-rpm" class="meter-fill rpm"></div></div>
+        </div>
+        <div class="meter-row" title="Nitro">
+          <span class="meter-tag">NOS</span>
+          <div class="meter-track"><div id="bar-nitro" class="meter-fill nitro"></div></div>
+        </div>
+      </section>
+
+      <!-- Airborne / Nitro indicator -->
+      <div id="status-toast" class="hud-layer" aria-live="polite"></div>
+
+      <!-- Near-miss / Coin bonus pop -->
+      <div id="bonus-pop" class="hud-layer" aria-live="polite"></div>
+
+      <!-- On-screen Touch Controls -->
+      <div id="controls" class="hud-layer">
+        <div id="steer-zone" class="ctrl-zone">
+          <div id="steer-buttons" class="btn-pair">
+            <button data-input="left" class="ctrl-btn ctrl-steer" type="button" aria-label="Steer left">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button data-input="right" class="ctrl-btn ctrl-steer" type="button" aria-label="Steer right">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+
+          <div id="steer-wheel" class="wheel-wrap" role="slider" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="wheel-ring">
+              <div class="wheel-top-mark"></div>
+              <div class="wheel-spoke"></div>
+              <div class="wheel-hub"></div>
+            </div>
+          </div>
+
+          <div id="swipe-hint" class="swipe-hint">Drag to steer &middot; Swipe up to jump</div>
+        </div>
+
+        <div id="action-zone" class="ctrl-zone action-grid">
+          <button data-input="horn" class="ctrl-btn ctrl-action ctrl-horn" type="button" aria-label="Honk horn (H)">
+            <span>HORN</span>
+            <small>H</small>
+          </button>
+          <button data-input="jump" class="ctrl-btn ctrl-action ctrl-jump" type="button">
+            <span>JUMP</span>
+            <small>J</small>
+          </button>
+          <button data-input="nitro" class="ctrl-btn ctrl-action ctrl-nitro" type="button">
+            <span>NITRO</span>
+            <small>SPACE</small>
+          </button>
+          <button data-input="brake" class="ctrl-btn ctrl-action ctrl-brake" type="button">
+            <span>BRAKE</span>
+            <small>S / ↓</small>
+          </button>
+          <button data-input="gas" class="ctrl-btn ctrl-action ctrl-gas" type="button">
+            <span>GAS</span>
+            <small>W / ↑</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Start / Pause Menu Overlay -->
+      <div id="overlay-menu" class="overlay">
+        <button id="btn-fullscreen-menu" class="hud-btn fullscreen-btn fullscreen-menu-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+        <div class="menu-card">
+          <div class="badge" id="menu-badge">READY TO RIDE</div>
+          <h1 id="menu-title">HIGHWAY RIDER</h1>
+          <p id="menu-subtitle">
+            Weave through cars, trucks, and buses. Unlock bikes, upgrades, and 8 highways with in-game coins.
+          </p>
+          <div id="menu-bank" class="menu-bank">
+            <span class="coin-dot coin-dot-sm" aria-hidden="true"></span>
+            <strong id="menu-bank-coins">0</strong> coins &middot; Best: <strong id="menu-bank-best">0</strong>
+            &middot; <span id="menu-highway-label">City</span>
+          </div>
+          <div class="menu-actions menu-actions-grid">
+            <button id="btn-play" class="btn-primary menu-btn-play" type="button">Play</button>
+            <button id="btn-garage-menu" class="btn-secondary" type="button">Garage</button>
+            <button id="btn-highways-menu" class="btn-secondary" type="button">Highways</button>
+            <button id="btn-prog-menu" class="btn-secondary menu-btn-prog" type="button">
+              Missions<span id="menu-reward-dot" class="reward-dot" hidden></span>
+            </button>
+            <button id="btn-settings-menu" class="btn-secondary" type="button">Settings</button>
+          </div>
+          <div class="key-hints">
+            <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> Steer</span>
+            <span><kbd>W</kbd>/<kbd>S</kbd> Gas/Brake</span>
+            <span><kbd>Space</kbd> Nitro</span>
+            <span><kbd>H</kbd> Horn</span>
+            <span><kbd>J</kbd> Jump</span>
+            <span><kbd>C</kbd> Camera</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garage Overlay (live rotating 3D preview above drawer) -->
+      <div id="overlay-garage" class="overlay overlay-drawer" hidden>
+        <div class="drawer-topbar">
+          <button id="btn-garage-back" class="hud-btn" type="button">&larr; Menu</button>
+          <div class="hud-pill hud-pill-coin">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="garage-coins" class="value">0</span>
+          </div>
+        </div>
+
+        <div class="garage-nav-arrows">
+          <button id="btn-bike-prev" class="arrow-circle" type="button" aria-label="Previous bike">&lsaquo;</button>
+          <button id="btn-bike-next" class="arrow-circle" type="button" aria-label="Next bike">&rsaquo;</button>
+        </div>
+
+        <div class="drawer-card">
+          <div class="drawer-header">
+            <div>
+              <span id="garage-bike-index" class="mini-tag">BIKE 1 / 6</span>
+              <h2 id="garage-bike-name">Apex 400</h2>
+              <p id="garage-bike-tagline" class="drawer-sub">Balanced street fighter built for crisp lane weaves.</p>
+            </div>
+            <div class="drawer-cta">
+              <button id="btn-bike-action" class="btn-primary" type="button">Equipped</button>
+            </div>
+          </div>
+
+          <div class="garage-grid">
+            <!-- Stats bars -->
+            <div class="garage-col">
+              <div class="stat-bar-row">
+                <span class="stat-name">Speed</span>
+                <div class="stat-track"><div id="stat-speed" class="stat-fill speed"></div></div>
+                <span id="stat-speed-val" class="stat-num">44</span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-name">Handling</span>
+                <div class="stat-track"><div id="stat-handling" class="stat-fill handling"></div></div>
+                <span id="stat-handling-val" class="stat-num">54</span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-name">Nitro</span>
+                <div class="stat-track"><div id="stat-nitro" class="stat-fill nitro"></div></div>
+                <span id="stat-nitro-val" class="stat-num">45</span>
+              </div>
+              <div class="color-row">
+                <span class="mini-tag">PAINT</span>
+                <div id="garage-colors" class="color-swatches"></div>
+              </div>
+            </div>
+
+            <!-- Upgrades -->
+            <div class="garage-col">
+              <span class="mini-tag">UPGRADES (IN-GAME COINS)</span>
+              <div id="garage-upgrades" class="upgrades-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highways Overlay (live 3D biome preview behind drawer) -->
+      <div id="overlay-highways" class="overlay overlay-drawer" hidden>
+        <div class="drawer-topbar">
+          <button id="btn-highways-back" class="hud-btn" type="button">&larr; Menu</button>
+          <div class="hud-pill hud-pill-coin">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="highways-coins" class="value">0</span>
+          </div>
+        </div>
+
+        <div class="drawer-card highways-card">
+          <div class="drawer-header">
+            <div>
+              <span class="mini-tag">SELECT HIGHWAY &middot; IN-GAME COINS ONLY</span>
+              <h2 id="hw-preview-name">City</h2>
+              <p id="hw-preview-sub" class="drawer-sub">Golden dusk skyline lined with glowing towers.</p>
+            </div>
+            <div class="drawer-cta">
+              <button id="btn-hw-action" class="btn-primary" type="button">Active</button>
+            </div>
+          </div>
+          <div id="highways-list" class="highways-grid"></div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-gameover" class="overlay overlay-dim" hidden>
+        <div class="menu-card gameover-card">
+          <div class="badge badge-danger">WRECKED</div>
+          <h2 id="go-title">GAME OVER</h2>
+          <p id="go-reason" class="go-reason">You clipped a vehicle at high speed.</p>
+          <div class="go-stats">
+            <div class="go-stat">
+              <span class="label">SCORE</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="go-stat">
+              <span class="label">BEST</span>
+              <strong id="go-best">0</strong>
+            </div>
+            <div class="go-stat">
+              <span class="label">DISTANCE</span>
+              <strong id="go-dist">0.00 km</strong>
+            </div>
+            <div class="go-stat">
+              <span class="label">NEAR MISSES</span>
+              <strong id="go-misses">0</strong>
+            </div>
+            <div class="go-stat go-stat-wide">
+              <span class="label">COINS EARNED</span>
+              <strong id="go-coins" class="coin-text">+0</strong>
+              <small id="go-coins-break">0 distance + 0 near miss</small>
+            </div>
+          </div>
+          <div class="go-bank">Total Bank: <strong id="go-bank-total">0</strong> coins</div>
+          <div class="menu-actions">
+            <button id="btn-restart" class="btn-primary" type="button">Restart Race</button>
+            <button id="btn-garage-go" class="btn-secondary" type="button">Garage</button>
+            <button id="btn-highways-go" class="btn-secondary" type="button">Highways</button>
+            <button id="btn-settings-go" class="btn-secondary" type="button">Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Missions / Rewards / Achievements / Profile Sheet -->
+      <div id="overlay-prog" class="overlay overlay-dim" hidden>
+        <div class="sheet-card prog-sheet">
+          <div class="sheet-header">
+            <div class="prog-header-left">
+              <span id="prog-level" class="gear-badge prog-level-badge">LV 1</span>
+              <div class="prog-xp-wrap">
+                <div class="stat-track"><div id="prog-xp-fill" class="stat-fill nitro"></div></div>
+                <small id="prog-xp-text">0 / 250 XP</small>
+              </div>
+            </div>
+            <div class="hud-pill hud-pill-coin">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="prog-coins" class="value">0</span>
+            </div>
+            <button id="btn-prog-close" class="btn-icon" type="button" aria-label="Close missions">✕</button>
+          </div>
+          <div class="prog-tabs">
+            <button type="button" class="prog-tab active" data-prog-tab="daily">Daily</button>
+            <button type="button" class="prog-tab" data-prog-tab="achievements">Achievements</button>
+            <button type="button" class="prog-tab" data-prog-tab="stats">Profile</button>
+          </div>
+          <div id="prog-body" class="prog-body" tabindex="0"></div>
+          <div class="sheet-footer">
+            <button id="btn-prog-done" class="btn-primary" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Sheet -->
+      <div id="overlay-settings" class="overlay overlay-dim" hidden>
+        <div class="sheet-card">
+          <div class="sheet-header">
+            <h2>Settings</h2>
+            <button id="btn-settings-close" class="btn-icon" type="button" aria-label="Close settings">✕</button>
+          </div>
+          <div id="settings-list" class="settings-list" tabindex="0"></div>
+          <div class="sheet-footer">
+            <button id="btn-settings-done" class="btn-primary" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait Orientation Guard for Mobile Phones -->
+      <div id="rotate-overlay" role="alert" aria-live="assertive">
+        <div class="rotate-card">
+          <svg class="rotate-icon" viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="20" y="8" width="24" height="40" rx="4" />
+            <line x1="29" y1="42" x2="35" y2="42" />
+            <path d="M12 36a22 22 0 0 0 18 20" />
+            <polyline points="24 51 31 56 26 60" />
+          </svg>
+          <h2>Rotate your phone</h2>
+          <p>Highway Rider 3D is best played in horizontal (landscape) mode.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
