@@ -1,41 +1,34 @@
 🏍️ HIGHWAY RIDER
 
-⚡ Experience the Thrill of 3D Motorcycle Racing!
+⚡ Experience the Thrill of High-Speed 3D Motorcycle Racing!
 
-Highway Rider is an immersive 3D motorcycle highway racing game featuring a stunning night city environment, dynamic traffic, high-speed riding, and interactive gameplay controls.
+Highway Rider is an immersive 3D motorcycle highway racing game featuring a beautiful night-time city environment, dynamic traffic, high-speed gameplay, and interactive riding controls.
 
-Ride through the city highways, dodge traffic, activate Nitro, jump over obstacles, and challenge yourself to achieve the highest score!
+Ride through stunning city highways, avoid traffic, accelerate at incredible speeds, use Nitro boosts, and challenge yourself to achieve the highest score!
 
-<p align="center">
-  <a href="https://satyampandey912111-code.github.io/HighwayRider/">
-    <img src="https://img.shields.io/badge/PLAY%20GAME-LIVE%20DEMO-orange?style=for-the-badge&logo=googlechrome" alt="Play Game">
-  </a>
-  <img src="https://img.shields.io/badge/Game-3D%20Racing-blue?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Platform-Web%20%7C%20Mobile-green?style=for-the-badge">
-</p>---
-
-🎮 LIVE GAME
-
-Play Here: https://satyampandey912111-code.github.io/HighwayRider/
+🔴 LIVE DEMO: https://satyampandey912111-code.github.io/HighwayRider/
 
 ---
 
+🎮 GAME PREVIEW
+
+Experience an immersive motorcycle riding adventure with a cinematic third-person camera, detailed highway environment, and real-time gameplay interface.
+
 ✨ GAME FEATURES
 
-- 🏍️ Immersive 3D motorcycle riding.
-- 🌃 Beautiful night-time city environment.
-- 🚗 Dynamic highway traffic.
-- ⚡ Nitro speed boost.
-- 🦘 Interactive jump mechanics.
-- 📢 Horn functionality.
-- 🎮 Interactive riding controls.
-- 🎥 Third-person chase camera.
-- 📊 Real-time speedometer and RPM.
-- 🪙 Coin and score tracking.
-- 📏 Distance tracking.
-- ⏸️ Pause and resume functionality.
-- ⛶ Fullscreen gameplay.
-- 📱 Touch-friendly mobile interface.
+- 🏍️ 3D Motorcycle Riding – Enjoy an immersive third-person motorcycle riding experience.
+- 🌃 Night City Environment – Ride through beautifully designed city highways with illuminated buildings and street lights.
+- 🚗 Dynamic Traffic – Navigate through highway traffic and avoid obstacles.
+- ⚡ Nitro Boost – Activate Nitro for an extra speed boost.
+- 🦘 Jump Mechanic – Use the jump feature during gameplay.
+- 📢 Horn System – Use the horn while riding.
+- 🛑 Brake & Acceleration – Control your motorcycle speed.
+- 🎥 Chase Camera – Enjoy a third-person chase camera view.
+- 📊 Live Game Dashboard – Monitor score, distance, FPS, coins, speed, RPM and NOS.
+- ⚙️ Game Settings – Access in-game settings.
+- ⏸️ Pause System – Pause and resume gameplay.
+- 📱 Mobile-Friendly Controls – Play using on-screen touch controls.
+- 🖥️ Fullscreen Mode – Enjoy an immersive fullscreen experience.
 
 ---
 
@@ -43,28 +36,26 @@ Play Here: https://satyampandey912111-code.github.io/HighwayRider/
 
 Mobile Controls
 
-Control| Function
-◀️ Left| Move Left
-▶️ Right| Move Right
+Button| Action
+◀️| Steer Left
+▶️| Steer Right
 GAS| Accelerate
 BRAKE| Slow Down
-NITRO| Activate Nitro
+NITRO| Speed Boost
 JUMP| Jump
 HORN| Sound Horn
-PAUSE| Pause Game
-FULLSCREEN| Enter Fullscreen
+⏸️| Pause Game
+⛶| Fullscreen
 
----
-
-📊 GAME DASHBOARD
+Gameplay Dashboard
 
 Indicator| Description
-🪙 Coins| Collected Coins
-🏆 Score| Current Score
-📏 Distance| Distance Travelled
-⚡ FPS| Frame Rate
-⚙️ Gear| Current Gear
-🏍️ Speed| Speed in KM/H
+Coins| Collected Coins
+Score| Current Game Score
+Distance| Total Distance Travelled
+FPS| Frames Per Second
+Gear| Current Gear
+KM/H| Motorcycle Speed
 RPM| Engine RPM
 NOS| Nitro Level
 
@@ -74,18 +65,18 @@ NOS| Nitro Level
 
 Technology| Purpose
 HTML5| Game Structure
-CSS3| UI and Styling
+CSS3| Game UI and Styling
 JavaScript| Game Logic
 TypeScript| Application Development
 Three.js| 3D Graphics and Rendering
 Vite| Development and Build Tool
-npm| Package Management
+npm| Dependency Management
 
 ---
 
 📂 PROJECT STRUCTURE
 
-HighwayRider/
+Highway Rider/
 │
 ├── public/
 │   └── Game Assets
@@ -108,13 +99,13 @@ HighwayRider/
 
 🚀 INSTALLATION & SETUP
 
-Follow these steps to run the game locally.
+Follow these steps to run Highway Rider locally.
 
-1. Clone the Repository
+1. Clone Repository
 
-git clone https://github.com/satyampandey912111-code/HighwayRider.git
+git clone YOUR_GITHUB_REPOSITORY_URL
 
-2. Open Project Folder
+2. Navigate to Project
 
 cd HighwayRider
 
@@ -128,13 +119,15 @@ npm run dev
 
 5. Open in Browser
 
+Visit the local development URL:
+
 http://localhost:5173/
 
 ---
 
-🏗️ PRODUCTION BUILD
+🏗️ BUILD FOR PRODUCTION
 
-Build the project:
+Create an optimized production build:
 
 npm run build
 
@@ -146,25 +139,33 @@ npm run preview
 
 📱 PLATFORM SUPPORT
 
-- Android Browsers
+- Android Mobile Browsers
 - Desktop Browsers
-- Laptop Browsers
+- Laptop Screens
 - Fullscreen Gameplay
 
-Recommended: Landscape mode for a better mobile gaming experience.
+For the best mobile experience, landscape orientation is recommended.
 
 ---
 
-🔮 FUTURE IMPROVEMENTS
+🎯 PROJECT OBJECTIVE
 
-- 🏙️ Multiple city environments.
-- 🏍️ More motorcycle models.
-- 🚘 Improved traffic AI.
-- 🌦️ Dynamic weather effects.
-- 🎵 Engine sounds and background music.
-- 🎨 Motorcycle customization.
-- 🏆 New missions and challenges.
-- ⚡ Enhanced graphics and optimization.
+The main objective of Highway Rider is to develop an engaging browser-based 3D motorcycle racing game with an immersive city environment, interactive gameplay mechanics, and responsive user controls.
+
+The project explores modern web development and real-time 3D rendering using Three.js.
+
+---
+
+🔮 FUTURE ENHANCEMENTS
+
+- More motorcycles and customization options.
+- Multiple city environments.
+- Improved traffic AI.
+- Advanced weather effects.
+- Realistic engine and environmental sounds.
+- Additional camera perspectives.
+- New racing missions and challenges.
+- Enhanced graphics and performance.
 
 ---
 
@@ -172,7 +173,7 @@ Recommended: Landscape mode for a better mobile gaming experience.
 
 Satyam Pandey
 
-Computer Science Engineering Student | Frontend Developer
+Computer Science Engineering Student & Frontend Developer
 
 GitHub: https://github.com/satyampandey912111-code
 
@@ -180,17 +181,13 @@ GitHub: https://github.com/satyampandey912111-code
 
 ⭐ SUPPORT THE PROJECT
 
-If you enjoy Highway Rider:
+If you enjoy playing Highway Rider, don't forget to:
 
-- Give this repository a ⭐ Star.
-- Fork the project.
-- Share it with your friends.
-- Share your feedback and suggestions.
+- ⭐ Star this repository.
+- 🍴 Fork the project.
+- 📢 Share the game with your friends.
+- 💬 Share your feedback and suggestions.
 
----
+🏁 START YOUR ENGINE. HIT THE ROAD. RULE THE HIGHWAY!
 
-<p align="center">
-  <h2 align="center">🏁 START YOUR ENGINE!</h2>
-  <h3 align="center">HIT THE ROAD. RULE THE HIGHWAY. 🏍️</h3>
-  <p align="center">Thanks for visiting Highway Rider!</p>
-</p>
+Thank you for visiting Highway Rider! 🏍️⚡
